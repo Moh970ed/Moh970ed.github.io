@@ -116,6 +116,15 @@
     .cta{animation:none}
     .greeting{transition:opacity .3s ease}
   }
+
+  .lock-msg{margin:18px auto 0;max-width:520px;padding:14px 22px;border-radius:16px;
+    background:rgba(255,183,77,.14);border:1px solid rgba(255,183,77,.55);color:#ffd9a0;
+    font-size:1.05rem;font-weight:700;line-height:1.7;opacity:0;transform:translateY(10px);
+    transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+  .lock-msg.show{opacity:1;transform:none}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}
+    40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+  .cta.shake{animation:shake .45s ease}
 </style>
 </head>
 <body>
@@ -136,6 +145,7 @@
 
   <button class="cta" id="celebrateBtn" type="button">دوسي هنا يا {{NAME}}</button>
   <p class="hint">دوسي على الزرار وشوفي اللي هيحصل</p>
+  <p class="lock-msg" id="lockMsg" role="alert"></p>
 </main>
 
 <footer>Created by <b>Mohammed Elsayed</b></footer>
@@ -360,7 +370,33 @@
       }, 2600);
     }
   }
-  btn.addEventListener("click", celebrate);
+  /* قفل المفاجأة لحد الساعة 12 بالليل بتوقيت القاهرة (2027-01-01 00:00 Africa/Cairo = 22:00 UTC) */
+  var UNLOCK_AT = Date.UTC(2026, 11, 31, 22, 0, 0);
+  var lockMsg = document.getElementById("lockMsg");
+  function lockText(){
+    var diff = UNLOCK_AT - Date.now();
+    if(diff <= 0) return "\uD83C\uDF86 الساعة بقت 12! المفاجأة جاهزة دلوقتي \u2728";
+    var totalSec = Math.ceil(diff / 1000);
+    var mins = Math.floor(totalSec / 60), secs = totalSec % 60;
+    var remain = mins > 0 ? (mins + " دقيقة و" + secs + " ثانية") : (secs + " ثانية");
+    return "\u23F0 لسه بدري! المفاجأة دي ما ينفعش تتفتح قبل الساعة 12 بالليل... فاضل " + remain;
+  }
+  function tryCelebrate(){
+    if(Date.now() < UNLOCK_AT){
+      lockMsg.textContent = lockText();
+      lockMsg.classList.add("show");
+      btn.classList.remove("shake");
+      void btn.offsetWidth;
+      btn.classList.add("shake");
+      return;
+    }
+    lockMsg.classList.remove("show");
+    celebrate();
+  }
+  setInterval(function(){
+    if(lockMsg.classList.contains("show")) lockMsg.textContent = lockText();
+  }, 1000);
+  btn.addEventListener("click", tryCelebrate);
 
   window.addEventListener("resize", resize);
   resize();
