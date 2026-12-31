@@ -7,6 +7,9 @@ Personal greeting pages published on GitHub Pages — one folder and link per pe
 
 - الصفحة الرئيسية: https://moh970ed.github.io/greetings/
 - منار: https://moh970ed.github.io/greetings/manar/
+- مريم: https://moh970ed.github.io/greetings/mariam/
+- شريف: https://moh970ed.github.io/greetings/sherif/
+- مروة: https://moh970ed.github.io/greetings/marwa/
 
 ## إضافة شخص جديد / Add a new person
 
