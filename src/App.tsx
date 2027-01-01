@@ -517,7 +517,7 @@ function Education() {
         <h3 className="text-2xl md:text-4xl font-display font-bold text-white mb-3">
           Faculty of Computers and Artificial Intelligence (FCAI)
         </h3>
-        <p className="text-lg text-muted-foreground mb-6">Matrouh University — Matrouh, Egypt</p>
+        <p className="text-lg text-muted-foreground mb-6">Benha University — Benha, Egypt</p>
         <span className="inline-flex px-3 py-1 bg-primary/20 text-primary font-mono text-sm border border-primary/30">
           2024 &mdash; 2028 (Expected)
         </span>
